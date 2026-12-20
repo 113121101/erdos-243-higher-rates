@@ -1,0 +1,556 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=27mm,top=28mm,bottom=28mm,headheight=15pt,headsep=11mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{ink}{HTML}{142F45}
+\definecolor{teal}{HTML}{00665F}
+\definecolor{muted}{HTML}{445E70}
+\hypersetup{pdftitle={Irrationality of reciprocal sums at integral rates of degree at least four},
+ pdfauthor={Xuxu Research Lab},pdfsubject={Number theory and formal verification},
+ linkcolor=teal,urlcolor=teal,citecolor=teal}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}Reciprocal sums at integral rates}
+\fancyhead[R]{\small\sffamily\color{muted}Erd\H{o}s problem 243}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Xuxu Research Lab\enspace / \enspace 20 December 2026}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{3pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\sect}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\key}[1]{\textsf{\textbf{\color{teal}#1}}}
+\newcommand{\lean}[1]{\texttt{\small\detokenize{#1}}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\begin{document}
+\thispagestyle{first}
+\noindent\key{NUMBER THEORY}\hfill{\small\sffamily Preprint\enspace / \enspace v0.3.0}
+\par\smallskip\hrule\bigskip
+{\color{ink}\noindent\fontsize{21}{24}\selectfont\bfseries
+Irrationality of reciprocal sums at integral\\
+rates of degree at least four\par}
+\bigskip
+\noindent{\sffamily\bfseries Xuxu Research Lab}\hfill
+{\small\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}\par\medskip
+\noindent\key{Abstract.}
+For each integer $d\ge4$ we prove that a strictly increasing sequence
+of positive integers satisfying $a_n^2/a_{n+1}=1+d/n+o(n^{-d})$ has
+an irrational reciprocal sum. Cook's reduction turns a hypothetical
+rational sum into a polynomial recurrence with one free parameter.
+We show that every prime in $(2d/3,d-2]$ divides this parameter,
+while the signs of a polynomial at two real points bound its absolute
+value by $2d^3$. A comparison of carries in two binomial coefficients
+rules out all sufficiently large degrees. Short modular certificates
+and a table of prime intervals settle the rest. The accompanying Lean~4
+proof checks the entire theorem, including the finite computations.
+
+\sect{The theorem}
+Erd\H{o}s and Graham \cite[p.~64]{EG} ask whether $a_{n+1}/a_n^2\to1$
+and rationality of the reciprocal sum force
+$a_{n+1}=a_n^2-a_n+1$ eventually. We address one family of rates of
+approach to $1$ in this problem.
+
+\begin{theorem}\label{thm}
+Let $d\ge4$ be an integer. If $1\le a_1<a_2<\cdots$ are integers and
+\begin{equation}\label{rate}
+ \lim_{n\to\infty}n^d\left(\frac{a_n^2}{a_{n+1}}-1-\frac dn\right)=0,
+\end{equation}
+then $\sum_{n\ge1}1/a_n$ converges and its sum is irrational.
+\end{theorem}
+
+Cook \cite[Theorems 2.1 and 2.2]{cook} treats the cubic and nonintegral
+rates above one. Davis \cite{davis} gives the quadratic case.
+For the remaining integer degrees the main issue is a constant term
+that survives extraction of the polynomial. We rule out every value
+of this constant uniformly in the degree.
+
+\medskip
+\noindent\key{Why the remainder matters.}
+Write $g_n=a_{n+1}/a_n^2$. Inverting \eqref{rate} gives
+$g_n=1-d/(n+d)+o(n^{-d})$. With $N=n+d$, the integer case of
+\cite[eq.~(3)]{astra} requires the stronger remainder $o(N^{-d-1})$
+after relabelling. For example, take
+\[
+ a_{n+1}=\left\lfloor a_n^2\left(\frac{n}{n+d}+n^{-d-1/2}\right)\right\rfloor,
+ \qquad a_1\ge4(d+1).
+\]
+Then $a_{n+1}\ge a_n^2/(d+1)-1\ge2a_n$, so rounding changes $g_n$
+by at most $a_n^{-2}$. The sequence satisfies \eqref{rate} and fails
+the stronger condition. Theorem~\ref{thm} requires the displayed error
+in \eqref{rate} and leaves the unrestricted problem open.
+
+\medskip
+\noindent\key{Proof strategy.}
+After normalisation the polynomial is $1+t\binom{n+d-1}{d}$.
+Its real roots constrain the size of $t$. Its zeros modulo primes
+constrain the prime factors of $t$. The two restrictions become
+incompatible as $d$ grows, leaving only 45 degrees for a local search.
+
+\newpage
+
+\sect{Reduction to an integer parameter}
+Suppose \eqref{rate} holds. Eventually $a_{n+1}\ge a_n^2/2\ge2a_n$,
+giving convergence. Suppose the sum is rational with denominator $q>0$.
+Then
+\[
+ T_n=\sum_{j\ge n}\frac1{a_j},\qquad
+ D_n=q\prod_{j<n}a_j,\qquad C_n=D_nT_n
+\]
+give positive integers $C_n,D_n$ by clearing the finite prefix.
+Since $C_{n+1}=a_n C_n-D_n$ and $D_{n+1}=a_nD_n$, elimination gives
+\[
+ C_{n+2}+a_n^2 C_n=(a_n+a_{n+1})C_{n+1}.
+\]
+Doubling gives $T_{n+1}\le2/a_{n+1}=O(a_n^{-2})$, hence
+\[
+ \frac{C_{n+1}}{C_n}=a_n\frac{T_{n+1}}{T_n}
+ =\frac{a_n^2}{a_{n+1}}+O(a_n^{-1})
+ =1+\frac{d}{n}+o(n^{-d}).
+\]
+
+\noindent\key{Extraction.}
+We recall Cook's argument \cite[Lemmas 2.11 and 2.12]{cook}.
+Put $P_d(n)=n(n+1)\cdots(n+d-1)\sim n^d$.
+Since $P_d(n+1)/P_d(n)=1+d/n$, successive ratios
+of $z_n=C_n/P_d(n)$ are $1+o(n^{-d})$.
+The logarithmic increments have absolutely convergent sum with tail
+$o(n^{1-d})$. Thus $z_n=A+o(n^{1-d})$ for some $A>0$.
+Writing $\Delta$ for the forward difference, we get
+\[
+ \Delta(C_n-AP_d(n))
+ =P_d(n+1)\Delta z_n+(z_n-A)\Delta P_d(n)=o(1).
+\]
+Since $\Delta^dP_d=d!$, taking $d-1$ further differences gives
+$\Delta^dC_n\to d!A$. An integer sequence with a finite limit is
+eventually constant. Thus $d!A\in\Z$ and $\Delta^d(C_n-AP_d(n))$
+eventually vanishes. Repeated summation gives a polynomial of degree
+at most $d-1$ on a tail. Its first difference tends to zero, so the
+polynomial is a constant $B$, necessarily rational.
+
+\medskip
+\noindent\key{Normalisation.}
+Write
+\[
+ F_d(X)=\frac{X(X+1)\cdots(X+d-1)}{d!},\qquad B/(d!A)=c/m
+\]
+in lowest terms, $m>0$. On the tail $C_n=(d!A/m)U(n)$ with
+$U(n)=mF_d(n)+c$, so $U$ satisfies the same recurrence.
+If $p\mid c$ is prime, translate $-1,0,1$
+into the tail by a multiple of $p\,d!$. The values of $F_d$ are preserved
+modulo $p$ since $d!F_d\in\Z[X]$. The triple for $U$ reduces to
+$0,0,m$, forcing $p\mid m$, a contradiction. In particular $c\ne0$,
+since every prime divides zero. Hence $c=\pm1$. Dividing by $c$ gives
+$H=1+tF_d$, $t=m/c\in\Z\setminus\{0\}$, with
+\begin{equation}\label{rec}
+ H(n+2)+u_n^2H(n)=(u_n+u_{n+1})H(n+1)
+\end{equation}
+eventually, where $u_n=a_n$. We will exclude every such recurrence.
+
+\newpage
+
+\sect{A bound from the real place}
+Assume for the rest of the proof that \eqref{rec} holds on a tail.
+The polynomial $F_d$ is integer-valued on $\Z$, with
+$F_d(n)=\binom{n+d-1}{d}$ for $n\ge1$, and $F_d(-k)=(-1)^d\binom{k}{d}$
+for $k\ge0$. For every prime $p$ we may translate any finite string of integer
+arguments by a common multiple of $p\,d!$ into this tail.
+In particular, if $p\mid H(n)$, reducing at the translated predecessor
+of $n$ gives
+\begin{equation}\label{root}
+ H(n+1)+s^2H(n-1)\equiv0\pmod p
+ \quad\text{for some }s\in\F_p.
+\end{equation}
+This applies to values of the integer-valued polynomial even when
+$p\mid d!$. When $p>d$, it applies to every root of the reduced
+polynomial in $\F_p$.
+
+\begin{lemma}\label{real}
+For every root $\alpha$ of $H$, the number
+$-H(\alpha-1)H(\alpha+1)$ is a square in $\Q(\alpha)$.
+There is no real root in $(-(d-1),0)$. If $d\ge3$ then $|t|\le2d^3$.
+\end{lemma}
+\begin{proof}
+Let $J(X)=-H(X-1)H(X+1)$. At any modular root in \eqref{root},
+$J(n)$ is a square, namely $(sH(n-1))^2$. If $H(\alpha)=0$, the two
+identities for shifting $P_d$ by one give
+\[
+ (\alpha+d-1)H(\alpha-1)=d,\qquad
+ \alpha H(\alpha+1)=-d.
+\]
+Indeed, $(X+d-1)P_d(X-1)=(X-1)P_d(X)$ and
+$XP_d(X+1)=(X+d)P_d(X)$. Thus
+\begin{equation}\label{negative}
+ \alpha(\alpha+d-1)J(\alpha)=d^2.
+\end{equation}
+In particular $J(\alpha)\ne0$. Take the minimal
+polynomial $f$ of $\alpha$ over $\Q$. We have $f\mid H$ and
+$\gcd(f,J)=1$. Outside finitely many primes, the divisibility and a
+B\'ezout identity survive reduction. Every root of $f$ in $\F_p$ is then
+a root of $H$ where $J$ is a nonzero square. Cook's square specialisation
+lemma \cite[Lemma 2.7]{cook} implies that $J(\alpha)$ is a square in
+$\Q(\alpha)$. For a real root in the stated interval this is impossible
+by \eqref{negative}, since $J(\alpha)<0$.
+
+For the bound when $d\ge3$, note that
+\[
+ -F_d(-1/2)=\frac1{2d}\prod_{j=1}^{d-1}\left(1-\frac1{2j}\right)
+ \ge \frac1{2d}\prod_{j=1}^{d-1}\frac j{j+1}=\frac1{2d^2}.
+\]
+Shifting once more yields
+\[
+ F_d(-3/2)=\frac{3}{2d-3}\bigl(-F_d(-1/2)\bigr)
+ \ge\frac3{2d^2(2d-3)}>\frac1{2d^3}.
+\]
+If $t>2d^3$, then $H(-1/2)<0<H(0)$. If $t<-2d^3$, then
+$H(-3/2)<0<H(-1)$. Either sign gives a forbidden real root by
+continuity, since $d\ge3$.
+\end{proof}
+
+\noindent\key{Consequence.}
+A rational sum now leaves at most $4d^3$ signed possibilities for $t$.
+To avoid a separate search for each degree, we next force a divisor
+of $t$ using only the two lowest base-$p$ digits of a binomial index.
+
+\newpage
+
+\sect{Primes forced by the degree}
+\begin{lemma}\label{primes}
+Every prime $p$ satisfying $2d/3<p\le d-2$ divides $t$.
+\end{lemma}
+\begin{proof}
+Write $d=p+b$, so $2\le b<p/2$. Suppose $p\nmid t$.
+For each $\ell=b,\ldots,p-1$ choose $h\in\{1,\ldots,p-1\}$ so that
+\[
+ ht\binom{\ell}{b}\equiv-1\pmod p.
+\]
+The binomial coefficient is a unit modulo $p$. Put $n=hp+\ell-d+1$,
+which is positive. The coefficient of $X^{p+b}$ in
+\[
+ (1+X)^{hp+\ell}\equiv (1+X^p)^h(1+X)^\ell\pmod p
+\]
+gives $F_d(n)\equiv h\binom{\ell}{b}$. Thus $H(n)\equiv0$.
+
+The adjacent binomial coefficients satisfy, in $\F_p$,
+\[
+ \frac{F_d(n-1)}{F_d(n)}=\frac{\ell-b}{\ell},
+ \qquad
+ \frac{F_d(n+1)}{F_d(n)}=\frac{\ell+1}{\ell+1-b}.
+\]
+These follow by cross multiplication over the integers and reduction.
+Both denominators are nonzero, even at the endpoints of the range.
+Consequently $H(n-1)=b/\ell$ and $H(n+1)=-b/(\ell+1-b)$ in $\F_p$.
+By \eqref{root}, for each such $\ell$ the element
+\[
+                 \frac{\ell}{\ell+1-b}
+\]
+is a nonzero square. The map is injective on this range since $b\ne1$.
+It would give $p-b>(p-1)/2$ distinct nonzero squares in $\F_p$.
+This is impossible.
+\end{proof}
+
+\noindent\key{Degrees from 49 to 12001.}
+For each row $[L,U]$ of Table~1 the displayed primes satisfy
+$2U<3p_1$, $p_4\le L-2$ and $p_1p_2p_3p_4>2U^3$.
+These inequalities and primality can be checked by multiplication
+and trial division. For $L\le d\le U$, Lemma~\ref{primes} therefore
+contradicts Lemma~\ref{real}. The last row goes beyond the required range.
+
+\begin{center}
+\small
+\textbf{Table 1.} Four forced primes per interval, in increasing order.\par
+\smallskip
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{rl@{\qquad}rl}
+\toprule
+$[L,U]$ & $p_1,\ldots,p_4$ & $[L,U]$ & $p_1,\ldots,p_4$\\
+\midrule
+49--55 & 37, 41, 43, 47 & 344--469 & 313, 317, 331, 337\\
+56--61 & 41, 43, 47, 53 & 470--685 & 457, 461, 463, 467\\
+62--64 & 43, 47, 53, 59 & 686--991 & 661, 673, 677, 683\\
+65--70 & 47, 53, 59, 61 & 992--1450 & 967, 971, 977, 983\\
+71--79 & 53, 59, 61, 67 & 1451--2143 & 1429, 1433, 1439, 1447\\
+80--91 & 61, 67, 71, 73 & 2144--3193 & 2129, 2131, 2137, 2141\\
+92--109 & 73, 79, 83, 89 & 3194--4753 & 3169, 3181, 3187, 3191\\
+110--145 & 97, 101, 103, 107 & 4754--7084 & 4723, 4729, 4733, 4751\\
+146--190 & 127, 131, 137, 139 & 7085--10564 & 7043, 7057, 7069, 7079\\
+191--250 & 167, 173, 179, 181 & 10565--15769 & 10513, 10529, 10531, 10559\\
+251--343 & 229, 233, 239, 241 &  & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+
+\sect{A carry argument for all larger degrees}
+Let $d\ge12002$ and $k=\lfloor(d-2)/6\rfloor$. Thus $k\ge2000$ and
+$6k+2\le d\le6k+7$. Set
+\[
+ B(k)=\binom{3k}{k},\qquad W=|t|\prod_{j=1}^4(4k+j).
+\]
+Every prime $4k<p\le6k$ divides $W$. Indeed, $p\ge4k+5$ implies
+$3p>2d$ and $p\le d-2$, so Lemma~\ref{primes} applies. The other
+four possible integers are included explicitly.
+
+\medskip
+\noindent\key{A common multiple.}
+For a prime $p$ the valuation of $\binom{a+b}{a}$ counts powers
+$q=p^i$, $i\ge1$, for which
+\[
+ (a\bmod q)+(b\bmod q)\ge q.
+\]
+Call this a carry. The formula follows by counting multiples of each
+$p^i$ in the three factorials. We construct a common multiple $U_n$ of
+$1,\ldots,n$ with $1\le U_n\le4^n$. Start with $U_0=U_1=1$.
+For $n\ge2$ put $a=\lfloor n/2\rfloor$, $b=n-a$ and
+$U_n=U_b\binom na$. A power $b<p^i\le n$ gives a carry, and
+$p^{i-1}\le b$, so induction gives $p^i\mid U_n$. Smaller powers
+already divide $U_b$. Pascal's identity bounds $\binom na$ by the
+sum $2^{n-1}$ of the preceding row. Now $2b+n-1\le2n$ gives the bound.
+
+\medskip
+\noindent\key{Comparison.}
+We claim that
+\begin{equation}\label{div}
+ B(2k)\mid B(k)\,U_k\,U_{\lfloor k/8\rfloor}\,W.
+\end{equation}
+Consider a carry at $q=p^i$ for $2k+4k$. Powers $q\le k$ contribute
+at most $v_p(U_k)$ in total. For $k<q\le4k$ every such carry also
+occurs for $k+2k$. To see this, write $[x]_q$ for $x\bmod q$.
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item If $k<q\le2k$ and $2q\le3k$, then $[k]_q+[2k]_q=3k-q\ge q$.
+If $k<q\le2k$ and $2q>3k$, then $[2k]_q+[4k]_q=6k-3q<q$.
+\item If $2k<q\le3k$, then $[k]_q+[2k]_q=3k\ge q$.
+\item If $3k<q\le4k$, then $[2k]_q+[4k]_q=6k-q<q$.
+\end{itemize}
+
+At most one power of a given prime belongs to $(4k,6k]$. If $i=1$,
+then $p\mid W$. Otherwise $p\le\sqrt{6k}\le k/8$, so
+$p\mid U_{\lfloor k/8\rfloor}$. This proves \eqref{div} prime by prime.
+
+\medskip
+\noindent\key{Growth.}
+Vandermonde's identity gives $B(k+l)\ge B(k)B(l)$. In particular,
+$B(k)^2\le B(2k)$, so \eqref{div} gives $B(k)\le U_kU_{\lfloor k/8\rfloor}W$.
+Write $j=\lfloor k/10\rfloor\ge200$. Since $B(10)=30\,045\,015>2^{24}$,
+\[
+ 2^{24j}\le B(k)\le 2^{2k+2\lfloor k/8\rfloor}(100j)^8
+       \le2^{23j+22}(100j)^8.
+\]
+Here $k\le10j+9$, so $2k+2\lfloor k/8\rfloor\le(9/4)(10j+9)
+\le23j+22$. Each of the eight factors in
+$2d^3\prod_{i=1}^4(4k+i)$ is at most $100j$. But $2^{22}(100j)^8<2^j$
+at $j=200$ and hence thereafter, since $(101/100)^8<2$.
+This contradiction finishes the large degrees.
+
+\newpage
+
+\sect{Short certificates for degrees 4 through 48}
+We give the remaining finite argument in a form that can be checked
+without factoring polynomials. Fix a modulus $m\ge2$ and a residue
+$r=t\bmod m$. Work in $\Z/m\Z$ and define
+\[
+ v_i=1+r\binom i d,\qquad i\ge0.
+\]
+These are the values $H(i-d+1)$ modulo $m$. Translating by a common
+multiple of $m\,d!$ moves any finite string into the tail of
+\eqref{rec} without changing its residues. In particular, for
+$(x,y,z,w)=(v_j,v_{j+1},v_{j+2},v_{j+3})$ there must exist
+$a,s,b\in\Z/m\Z$ such that
+\begin{equation}\label{two}
+ z+a^2x=(a+s)y,\qquad w+s^2y=(s+b)z.
+\end{equation}
+The shared multiplier $s$ is essential. A second step at a polynomial
+root also appears in Davis's quadratic argument \cite{davis}.
+
+\begin{lemma}\label{tests}
+Either of the following tests excludes the residue $r$.
+\begin{enumerate}
+\item $y=0$ and $z+a^2x\ne0$ for every $a$.
+\item $z=0$ and there is no pair $(a,s)$ with
+$w+s^2y=0$ and $z+a^2x=(a+s)y$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Each test contradicts \eqref{two}. Neither requires division.
+\end{proof}
+
+\noindent\key{Example.}
+Take $d=4$, $m=9$, $r=2$ and $j=11$. The four residues are
+$(4,1,0,5)$. The second equation requires $s^2=4$, allowing
+$s=2,7$. The first requires $s=4a^2-a$, whose values modulo $9$
+are $0,3,5,6$. Thus the second test excludes $r=2$, although the
+square condition alone admits a solution.
+
+\medskip
+\noindent\key{Divisibility and elimination.}
+If the tests exclude every nonzero residue for a modulus, it divides
+$t$. Combining pairwise coprime divisors obtained this way or from
+Lemma~\ref{primes} gives the integer $M_d$ in Table~2. By
+Lemma~\ref{real} it remains to test
+\[
+ t=\pm i M_d,\qquad 1\le i\le \lfloor 2d^3/M_d\rfloor.
+\]
+For each such integer at least one further modulus gives a forbidden
+residue.
+
+\medskip
+\noindent\key{The quartic case.}
+For odd $t$, the triple $(v_6,v_7,v_8)$ modulo $2$ is $(0,0,1)$,
+so the first test forces $2\mid t$. The bound $|t|\le128$ leaves
+128 nonzero even integers. The formal certificate eliminates them
+using the moduli
+\[
+ 7,\ 9,\ 11,\ 13,\ 17,\ 19,\ 23,\ 29,\ 31,\ 37,\ 41,\ 43,\ 71,\ 97.
+\]
+For instance $t=-16$ has residue $2$ modulo $9$ and is excluded by
+the calculation above.
+
+\newpage
+
+\noindent\key{Finite calculation.}
+The initial count is $\sum_{d=4}^{48}4d^3=5\,531\,760$.
+The residual count $R_d=2\lfloor2d^3/M_d\rfloor$ sums to $2\,162$.
+The last tests leave zero in each degree.
+\begin{center}
+\small
+\textbf{Table 2.} Certified divisors and counts before the final tests.\par
+\smallskip
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{rrr@{\qquad}rrr@{\qquad}rrr}
+\toprule
+$d$ & $M_d$ & $R_d$ & $d$ & $M_d$ & $R_d$ & $d$ & $M_d$ & $R_d$\\
+\midrule
+4 & 2 & 128 & 19 & 4862 & 4 & 34 & 41354 & 2\\
+5 & 30 & 16 & 20 & 442 & 72 & 35 & 296670 & 0\\
+6 & 2 & 432 & 21 & 1938 & 18 & 36 & 5394 & 34\\
+7 & 70 & 18 & 22 & 8398 & 4 & 37 & 1681130 & 0\\
+8 & 10 & 204 & 23 & 13566 & 2 & 38 & 458490 & 0\\
+9 & 42 & 68 & 24 & 49742 & 0 & 39 & 199578 & 0\\
+10 & 14 & 284 & 25 & 74290 & 0 & 40 & 332630 & 0\\
+11 & 42 & 126 & 26 & 14858 & 4 & 41 & 199578 & 0\\
+12 & 42 & 164 & 27 & 13110 & 6 & 42 & 199578 & 0\\
+13 & 770 & 10 & 28 & 74290 & 0 & 43 & 1363783 & 0\\
+14 & 66 & 166 & 29 & 1794 & 54 & 44 & 282162 & 0\\
+15 & 858 & 14 & 30 & 690 & 156 & 45 & 2022161 & 0\\
+16 & 286 & 56 & 31 & 121394 & 0 & 46 & 2022161 & 0\\
+17 & 546 & 34 & 32 & 20010 & 6 & 47 & 391386 & 0\\
+18 & 286 & 80 & 33 & 124062 & 0 & 48 & 391386 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent\key{A direct algorithm.}
+The following loop suffices to check Table~2. Define $E(d,m)$ by
+testing every $1\le r<m$ at every $0\le j\le256$ using Lemma~\ref{tests}.
+Include $r$ as soon as one test succeeds. Use the second test only for
+$m\le19$. These cutoffs suffice because each exclusion needs just one
+witness. A missed witness would leave a candidate for further work.
+\begin{quote}\small
+For each degree, factor $M_d$ by trial division and check that it is
+squarefree. For every prime factor $p$, check that $2d<3p$ and
+$p+2\le d$, or that $|E(d,p)|=p-1$. Form the list of signed multiples
+above. For each prime $m\le127$ and for $m=9$, discard each $t$
+with $t\bmod m\in E(d,m)$. Check that the list is empty.
+\end{quote}
+The script \lean{crosscheck.py} carries this out using Pascal addition
+and a mask for the signed interval. It also checks Table~1.
+
+\medskip
+\noindent\key{Lean certificates.}
+The formal proof stores witnesses directly. For a table integer $w$,
+the slot $\lfloor w/2^{12r}\rfloor\bmod4096$ is zero when unused.
+Values $1+j$ from $1$ through $2048$ encode the first test at $j$,
+and $2049+j$ encodes the second. Lean checks both the modular
+contradictions and coverage of the required residues and signs.
+The separate generator \lean{reproduce.py} reconstructs these tables.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm}]
+Section~2 gives convergence and reduces rationality to \eqref{rec}.
+Sections~3--5 exclude every $d\ge49$, and the finite calculation
+excludes $4\le d\le48$. Thus the sum is irrational.
+\end{proof}
+
+\newpage
+
+\sect{Formal verification and provenance}
+The file \lean{Erdos243Higher.lean} contains the theorem and its
+dependencies outside Mathlib. Its final declaration \lean{Rates.higher}
+asserts summability and irrationality for every natural number
+$d\ge4$. The predicate \lean{Rates.Rate} uses exactly the limit in
+\eqref{rate}. The sequence in Lean is a strictly increasing map
+$\N\to\N$ and the series is indexed by $a_{n+1}$ for $n\ge0$.
+Every sequence in Theorem~\ref{thm} extends by $a_0=0$.
+Conversely strict increase makes $a_1$ positive. The rate uses $a_n$
+at the original index $n$ in both formulations.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rl@{\quad}l@{}}
+\toprule
+Section & Proof component & Source lines\\
+\midrule
+2--3 & Cook's extraction and square specialisation & 1--4905\\
+2 & Modular transfer and normalisation & 5124--5299\\
+3 & Real obstruction and parameter bound & 6366--6523\\
+4 & Forced primes & 5301--5414\\
+4, 6 & Finite tests, witnesses and prime blocks & 5418--6353\\
+5 & Carry comparison and growth & 4906--5118\\
+2--6 & Final deduction and axiom report & 6524--end\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent\key{Verification record.}
+The source compiled with Lean~4.29.1 and Mathlib v4.29.1.
+The axiom report for \lean{Rates.higher} lists only \lean{propext},
+\lean{Classical.choice} and \lean{Quot.sound}. Neither Python script
+is needed to check the proof. The archive includes the actual output,
+version pins and source attributions. The examples and literature
+comparisons in the text are outside the formal statement.
+
+\medskip
+\noindent\key{Contributions and status.}
+We use selected proofs from Cook's development \cite{code} and adapt
+two Lucas congruences from Mathlib. The accompanying \lean{NOTICE}
+identifies the changes. The project lead directed the investigation and requested
+generalisation and verification. OpenAI models developed the mathematical
+argument, wrote the Lean and Python code, ran checks, searched the
+literature and drafted the manuscript. The formal verification applies
+to the stated theorem. This preprint has not been peer reviewed.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}
+\bibitem{astra}
+F.~E.~\c{C}{\i}rac{\i}o\u{g}lu,
+\href{https://github.com/erenciracioglu-dotcom/erdos-243-rate-variants/blob/cec44979ed490cb9dde3d15e7dc331de46dbf7e3/notes/astra_round2.md}{\emph{Astra round 2 notes}},
+\S2, equations (2)--(3), repository snapshot \lean{cec44979}.
+\bibitem{cook}
+W.~Cook, \href{https://wcook04.github.io/practical-formal-verification/papers/erdos243-reciprocal-tail-reasoning-surface.pdf}{\emph{Reciprocal sums and the Sylvester recurrence: further results and proofs}},
+September 2026, \S2, especially Lemmas 2.7, 2.11 and 2.12.
+\bibitem{code}
+W.~Cook, \href{https://github.com/wcook04/plectis-erdos/tree/0fc0e21671bb36148166a4400b1b71f4d8fcfb5e/lean}{\emph{plectis-erdos}},
+Lean source, repository snapshot \lean{0fc0e216}.
+\bibitem{davis}
+C.~Davis,
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/22e96735a46e7198b0bb856807aa32a0819bc17e/research/erdos-graham-reciprocal-sum/quadratic-tails.md}{\emph{Erd\H{o}s--Graham's reciprocal-sum conjecture}},
+quadratic tails, repository snapshot \lean{22e96735}.
+\bibitem{EG}
+P.~Erd\H{o}s and R.~L.~Graham,
+\href{https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf}{\emph{Old and New Problems and Results in Combinatorial Number Theory}},
+Monographies de L'Enseignement Math\'ematique 28, Geneva, 1980.
+\end{thebibliography}
+\endgroup
+\end{document}

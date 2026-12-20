@@ -1,0 +1,17 @@
+Anonymous review build, 2026-12-20
+Lean (version 4.29.1, x86_64-w64-windows-gnu, commit f72c35b3f637c8c6571d353742168ab66cc22c00, Release)
+Mathlib v4.29.1, 5e932f97dd25535344f80f9dd8da3aab83df0fe6
+Erdos243Higher.lean SHA-256 753a9cba5dcc6a10e120f4c80033b7ba4255c22a00b6efe81d9ddedab21ce3e4
+Command: lean -j3 -s65536 -o Erdos243Higher.olean Erdos243Higher.lean
+LEAN_PATH contained only the Mathlib build directory and its dependency build directories.
+37 direct Mathlib imports. No precompiled local project modules required.
+Standalone Lean exit status 0. No errors. 36 linter warnings in upstream sections.
+The separate development builds Large, Arithmetic and Higher also returned 0.
+No sorry, admit, new axiom, unsafe or native_decide in the standalone source.
+
+'Rates.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Rates.Rate : ℕ → (ℕ → ℕ) → Prop :=
+fun d a => Tendsto (fun n => ↑n ^ d * (↑(a n) ^ 2 / ↑(a (n + 1)) - (1 + ↑d / ↑n))) atTop (nhds 0)
+Rates.higher (d : ℕ) (hd0 : 4 ≤ d) (a : ℕ → ℕ) (ha : StrictMono a) (hr : Rate d a) :
+  (Summable fun n => 1 / ↑(a (n + 1))) ∧ Irrational (∑' (n : ℕ), 1 / ↑(a (n + 1)))
+'Rates.higher' depends on axioms: [propext, Classical.choice, Quot.sound]

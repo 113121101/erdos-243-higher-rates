@@ -1,0 +1,140 @@
+Erdos243Higher.lean:452:2: warning: 'push_cast' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Erdos243Higher.lean:487:2: warning: 'push_cast' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Erdos243Higher.lean:730:11: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Erdos243Higher.lean:1111:15: warning: This simp argument is unused:
+  iterIntForwardDiff
+
+Hint: Omit it from the simp argument list.
+  simp only [̵i̵t̵e̵r̵I̵n̵t̵F̵o̵r̵w̵a̵r̵d̵D̵i̵f̵f̵,̵ ̵i̵n̵t̵F̵o̵r̵w̵a̵r̵d̵D̵i̵f̵f̵,̵[̲i̲n̲t̲F̲o̲r̲w̲a̲r̲d̲D̲i̲f̲f̲,̲ Int.cast_sub]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Erdos243Higher.lean:1113:4: warning: 'push_cast' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Erdos243Higher.lean:1192:31: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Erdos243Higher.lean:1187:46: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Erdos243Higher.lean:1220:29: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Erdos243Higher.lean:1192:31: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Erdos243Higher.lean:1244:15: warning: This simp argument is unused:
+  iterIntForwardDiff
+
+Hint: Omit it from the simp argument list.
+  simp only [̵i̵t̵e̵r̵I̵n̵t̵F̵o̵r̵w̵a̵r̵d̵D̵i̵f̵f̵,̵ ̵i̵n̵t̵F̵o̵r̵w̵a̵r̵d̵D̵i̵f̵f̵,̵[̲i̲n̲t̲F̲o̲r̲w̲a̲r̲d̲D̲i̲f̲f̲,̲ Int.cast_sub]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Erdos243Higher.lean:1246:4: warning: 'push_cast' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Erdos243Higher.lean:1972:18: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Erdos243Higher.lean:1972:8: warning: 'all_goals ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Erdos243Higher.lean:2065:46: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Erdos243Higher.lean:2065:36: warning: 'all_goals ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Erdos243Higher.lean:2247:16: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Erdos243Higher.lean:2247:6: warning: 'all_goals ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Erdos243Higher.lean:2396:4: warning: 'push_cast at h0 h1' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Erdos243Higher.lean:2506:35: warning: unused variable `hpos`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Erdos243Higher.lean:2516:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Erdos243Higher.lean:2617:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Erdos243Higher.lean:2617:8: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Erdos243Higher.lean:2651:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Erdos243Higher.lean:2651:8: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Erdos243Higher.lean:2745:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Erdos243Higher.lean:2745:6: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Erdos243Higher.lean:2815:6: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Erdos243Higher.lean:2909:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Erdos243Higher.lean:2945:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Erdos243Higher.lean:2901:6: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Erdos243Higher.lean:2909:12: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Erdos243Higher.lean:2945:8: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Erdos243Higher.lean:3018:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Erdos243Higher.lean:3018:8: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Erdos243Higher.lean:3056:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+Erdos243Higher.lean:3056:8: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+'Rates.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Rates.Rate : ℕ → (ℕ → ℕ) → Prop :=
+fun d a => Tendsto (fun n => ↑n ^ d * (↑(a n) ^ 2 / ↑(a (n + 1)) - (1 + ↑d / ↑n))) atTop (nhds 0)
+Rates.higher (d : ℕ) (hd0 : 4 ≤ d) (a : ℕ → ℕ) (ha : StrictMono a) (hr : Rate d a) :
+  (Summable fun n => 1 / ↑(a (n + 1))) ∧ Irrational (∑' (n : ℕ), 1 / ↑(a (n + 1)))
+'Rates.higher' depends on axioms: [propext, Classical.choice, Quot.sound]

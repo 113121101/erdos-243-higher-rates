@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite the Xuxu Research Lab preprint and this version of the companion proof."
+type: software
+title: "Irrationality of reciprocal sums at integral rates of degree at least four"
+authors:
+  - name: "Xuxu Research Lab"
+version: "0.3.0"
+keywords:
+  - "Erdős problem 243"
+  - "Irrationality"
+  - "Reciprocal series"
+  - "Sylvester recurrence"
+  - "Binomial coefficients"
+  - "Formal verification"
+  - "Lean 4"
+license: Apache-2.0
+date-released: 2026-12-20
+repository-code: "https://github.com/113121101/erdos-243-higher-rates"

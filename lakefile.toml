@@ -1,0 +1,11 @@
+name = "higherRates"
+version = "0.3.0"
+defaultTargets = ["Erdos243Higher"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.29.1"
+
+[[lean_lib]]
+name = "Erdos243Higher"

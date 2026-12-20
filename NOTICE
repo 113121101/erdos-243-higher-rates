@@ -1,0 +1,26 @@
+Erdos243Higher.lean includes modified selections of source from Will Cook's
+plectis-erdos project, copyright 2026 Will Cook, under the Apache License 2.0.
+https://github.com/wcook04/plectis-erdos/tree/0fc0e21671bb36148166a4400b1b71f4d8fcfb5e/lean
+
+The original module paths appear as comments. Selected modules were merged
+into sections, imports narrowed, some unrelated declarations and #print
+commands omitted, and private lemmas in NonintegralRegularRate exposed for
+reuse. The higher-rate theorem adapts Cook’s use of the canonical numerator
+lemmas. The analytic reduction and modular square specialisation are due
+to the upstream project. Some source introductions refer to omitted results.
+
+The two Lucas congruences within namespace Rates.Choose were adapted from
+Mathlib.Data.Nat.Choose.Lucas (Lean mathlib v4.29.1), copyright 2023
+Gareth Ma, Apache License 2.0. The namespace and surrounding section were changed.
+https://github.com/leanprover-community/mathlib4/blob/5e932f97dd25535344f80f9dd8da3aab83df0fe6/Mathlib/Data/Nat/Choose/Lucas.lean
+
+Xuxu Research Lab (續續研究室), 2026
+The added Lean and Python code is licensed under the Apache License 2.0.
+See LICENSES/Apache-2.0.txt for the full text. The paper and its LaTeX
+source are licensed under Creative Commons Attribution 4.0 International.
+https://creativecommons.org/licenses/by/4.0/
+
+The original Lean file and its verification record retain the review-stage
+header to preserve the exact bytes checked before this release.
+OpenAI models developed the mathematical argument, wrote the code, ran
+checks, searched the literature and drafted the text under human direction.
