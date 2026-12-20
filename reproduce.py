@@ -1,4 +1,4 @@
-"""Optional witness generator for Erdos243Higher.lean. Python >= 3.10.
+"""Optional witness generator for Arithmetic.lean. Python >= 3.10.
 No network, Lean, or third-party packages required. It compares its output to
 the checked source. No part of the Lean proof runs this script.
 """
@@ -102,7 +102,7 @@ for l,u,*_ in rows:
 o.append('  omega\nend Rates\n')
 
 medium='\n'.join(o)
-src=Path(__file__).with_name("Erdos243Higher.lean").read_text(encoding="utf-8")
+src=Path(__file__).with_name("Arithmetic.lean").read_text(encoding="utf-8")
 for part in (small,medium):
  if part.strip() not in src:
   raise ValueError("certificate text does not match")

@@ -1,0 +1,32 @@
+{
+  "platform": "Windows x86_64",
+  "sandboxed": false,
+  "lean": "4.37.1",
+  "exports": {
+    "exportChallenge": {
+      "bytes": 35767984,
+      "sha256": "d9bc45d717fa6ee5aa3e53c60813d9edd0dfdc199943f71b2c6569a524dfda10"
+    },
+    "exportSolution": {
+      "bytes": 551966595,
+      "sha256": "8c1ca40a7f78cb4c7327408351e5c1b8ad7e6c3cea363f60d77693385df1a6e5"
+    }
+  },
+  "runs": [
+    {
+      "stage": "comparator",
+      "exit_code": 0,
+      "seconds": 367.32
+    },
+    {
+      "stage": "con-ron",
+      "exit_code": 0,
+      "seconds": 31.1
+    },
+    {
+      "stage": "nanoda",
+      "exit_code": 0,
+      "seconds": 69.79
+    }
+  ]
+}

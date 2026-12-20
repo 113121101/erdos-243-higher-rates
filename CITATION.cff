@@ -4,7 +4,7 @@ type: software
 title: "Irrationality of reciprocal sums at integral rates of degree at least four"
 authors:
   - name: "Xuxu Research Lab"
-version: "0.3.0"
+version: "0.4.0"
 keywords:
   - "Erdős problem 243"
   - "Irrationality"
